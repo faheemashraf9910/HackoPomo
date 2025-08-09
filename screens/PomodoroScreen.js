@@ -11,25 +11,14 @@ import {
 import { incrementAfterPomodoro } from '../utils/XPStore';
 import { evaluateAndSave } from '../utils/AchievementEngine';
 
-/**
- * PomodoroScreen
- * -----------------------------------------------------
- * A colourful, animated 25-minute Pomodoro timer. When a
- * session completes, XP is increased by 5 and the daily
- * streak is updated via XPStore. The screen displays the
- * current XP & streak so that the learner can see their
- * progress grow in real time.
- *
- * The animation: a pulsating circular background whose
- * colour transitions as time elapses. Implemented with
- * React-Native's Animated API to avoid extra deps.
- */
 
-const POMODORO_LENGTH = 25 * 60; // seconds
+
+ 
+
+const POMODORO_LENGTH = 25 * 60; 
 const COLORS = ['#FF5252', '#FF9800', '#FFC107', '#8BC34A', '#4CAF50'];
 
 export default function PomodoroScreen() {
-  // --------------------------- STATE --------------------------- //
   const [secondsLeft, setSecondsLeft] = useState(POMODORO_LENGTH);
   const [running, setRunning] = useState(false);
   const [xp, setXp] = useState(0);
@@ -41,7 +30,6 @@ export default function PomodoroScreen() {
     outputRange: COLORS,
   });
 
-  // --------------------------- EFFECTS --------------------------- //
   useEffect(() => {
     let interval;
     if (running) {
@@ -52,14 +40,12 @@ export default function PomodoroScreen() {
     return () => clearInterval(interval);
   }, [running]);
 
-  // timer completed
   useEffect(() => {
     if (secondsLeft === 0) {
       completePomodoro();
     }
   }, [secondsLeft]);
 
-  // animate progress when running toggle
   useEffect(() => {
     if (running) {
       Animated.timing(progressAnim, {
@@ -73,7 +59,6 @@ export default function PomodoroScreen() {
     }
   }, [running]);
 
-  // --------------------------- HELPERS --------------------------- //
   const startTimer = () => setRunning(true);
   const pauseTimer = () => setRunning(false);
   const resetTimer = () => {
@@ -91,7 +76,6 @@ export default function PomodoroScreen() {
       setStreak(newStreak);
       await evaluateAndSave();
     } catch {}
-    // reset for next session
     setSecondsLeft(POMODORO_LENGTH);
     progressAnim.setValue(0);
   };
@@ -99,7 +83,6 @@ export default function PomodoroScreen() {
   const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const seconds = String(secondsLeft % 60).padStart(2, '0');
 
-  // --------------------------- RENDER --------------------------- //
   return (
     <Animated.View style={[styles.container, { backgroundColor: colorAnim }]}>
       <View style={styles.statsContainer}>
@@ -121,11 +104,6 @@ export default function PomodoroScreen() {
   );
 }
 
-/**
- * PrimaryButton
- * -----------------------------------------------------
- * Reusable styled button.
- */
 function PrimaryButton({ label, onPress, disabled }) {
   return (
     <TouchableOpacity
@@ -139,7 +117,6 @@ function PrimaryButton({ label, onPress, disabled }) {
   );
 }
 
-// --------------------------- STYLES --------------------------- //
 const styles = StyleSheet.create({
   container: {
     flex: 1,

@@ -2,7 +2,6 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
-// Inner screens
 import PomodoroScreen from './PomodoroScreen';
 import TodoScreen from './TodoScreen';
 import StatsScreen from './StatsScreen';

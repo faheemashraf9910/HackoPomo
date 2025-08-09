@@ -11,16 +11,6 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-/**
- * TodoScreen
- * -----------------------------------------------------
- * Simple to-do list that persists using AsyncStorage.
- * Features:
- *   • Add new tasks
- *   • Toggle completion status
- *   • Delete tasks
- *   • Colorful UI consistent with HackoPomo palette
- */
 
 const STORAGE_KEY = 'hp:todos';
 const APP_PRIMARY = '#3D5AFE';
@@ -29,7 +19,6 @@ export default function TodoScreen() {
   const [todos, setTodos] = useState([]);
   const [input, setInput] = useState('');
 
-  // --------------------------- STORAGE --------------------------- //
   const loadTodos = async () => {
     try {
       const raw = await AsyncStorage.getItem(STORAGE_KEY);
@@ -51,7 +40,6 @@ export default function TodoScreen() {
     loadTodos();
   }, []);
 
-  // --------------------------- ACTIONS --------------------------- //
   const addTodo = () => {
     const text = input.trim();
     if (!text) return;
@@ -76,7 +64,6 @@ export default function TodoScreen() {
     saveTodos(next);
   };
 
-  // --------------------------- RENDER --------------------------- //
   const renderItem = ({ item }) => (
     <TouchableOpacity
       style={[styles.todoItem, item.done && styles.todoItemDone]}
@@ -121,7 +108,6 @@ export default function TodoScreen() {
   );
 }
 
-// --------------------------- STYLES --------------------------- //
 const styles = StyleSheet.create({
   container: {
     flex: 1,

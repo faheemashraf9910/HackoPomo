@@ -6,7 +6,6 @@ export default function SettingsScreen() {
   const [darkMode, setDarkMode] = useState(false);
   const [notifications, setNotifications] = useState(true);
 
-  // Load persisted preferences on mount
   useEffect(() => {
     (async () => {
       try {

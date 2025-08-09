@@ -13,24 +13,6 @@ import {
   StatusBar,
 } from 'react-native';
 
-/**
- * SetupScreen
- * -----------------------------------------------------
- * Collects the learner's personal details and persists
- * them locally (AsyncStorage) so they can be reused for
- * future sessions. This screen should ideally be shown
- * right after the WelcomeScreen.
- *
- * Collected fields:
- *   • Name (string)
- *   • Class / Year (string)
- *   • School / University (string)
- *
- * Once all inputs are valid, the `Continue` button will
- * become active and navigate the user deeper into the
- * application flow. If you're using React Navigation,
- * make sure that a route named `Home` (or similar) exists.
- */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -38,13 +20,11 @@ const APP_PRIMARY = '#3D5AFE';
 const APP_BACKGROUND = '#FFFFFF';
 
 export default function SetupScreen({ navigation }) {
-  // --------------------------- STATE --------------------------- //
   const [name, setName] = useState('');
   const [classYear, setClassYear] = useState('');
   const [institution, setInstitution] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // --------------------------- HELPERS --------------------------- //
   const isFormValid = () => {
     return name.trim().length > 1 && classYear.trim().length > 0 && institution.trim().length > 1;
   };
@@ -59,7 +39,6 @@ export default function SetupScreen({ navigation }) {
     }
   };
 
-  // --------------------------- ACTIONS --------------------------- //
   const handleContinue = async () => {
     if (!isFormValid()) {
       Alert.alert('Incomplete', 'Please fill out all fields to proceed.');
@@ -78,7 +57,6 @@ export default function SetupScreen({ navigation }) {
     }
   };
 
-  // --------------------------- RENDER --------------------------- //
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor={APP_BACKGROUND} />
@@ -124,11 +102,6 @@ export default function SetupScreen({ navigation }) {
   );
 }
 
-/**
- * InputField
- * -----------------------------------------------------
- * Reusable controlled input field with a label.
- */
 function InputField({ label, ...textInputProps }) {
   return (
     <View style={styles.inputFieldContainer}>
@@ -142,7 +115,6 @@ function InputField({ label, ...textInputProps }) {
   );
 }
 
-// --------------------------- STYLES --------------------------- //
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,

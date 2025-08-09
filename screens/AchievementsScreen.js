@@ -18,15 +18,7 @@ const { width } = Dimensions.get('window');
 const CARD_WIDTH = width - 48;
 const APP_PRIMARY = '#3D5AFE';
 
-/**
- * AchievementsScreen
- * -------------------------------------------------------------
- * Displays all achievements/badges along with progress bars and
- * confetti burst animation when a new badge is earned.
- *
- * The screen subscribes to `AchievementEngine` updates so it can
- * animate newly earned achievements immediately.
- */
+
 
 export default function AchievementsScreen() {
   const [achievements, setAchievements] = useState([]);
@@ -83,12 +75,7 @@ export default function AchievementsScreen() {
   );
 }
 
-/**
- * AchievementCard
- * -------------------------------------------------------------
- * Individual achievement row showing icon, title, description,
- * and progress bar if not yet achieved.
- */
+
 function AchievementCard({ achievement }) {
   const progress = achievement.progress / achievement.threshold;
   const progressAnim = useRef(new Animated.Value(progress)).current;
@@ -129,11 +116,7 @@ function AchievementCard({ achievement }) {
   );
 }
 
-/**
- * ConfettiBurst
- * -------------------------------------------------------------
- * Simple confetti burst animation using Animated API.
- */
+    
 function ConfettiBurst({ anim }) {
   const pieces = Array.from({ length: 15 });
 
@@ -175,7 +158,6 @@ function randomColor() {
   return palette[Math.floor(Math.random() * palette.length)];
 }
 
-// --------------------------- STYLES --------------------------- //
 const styles = StyleSheet.create({
   container: {
     flex: 1,

@@ -17,23 +17,20 @@ export default function WelcomeScreen({ navigation }) {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor={APP_BACKGROUND} />
       <View style={styles.container}>
-        {/* Logo Section */}
         <View style={styles.logoContainer}>
          
           <Text style={styles.appTitle}>HackoPomo</Text>
         </View>
 
-        {/* Tagline */}
+       
         <View style={styles.taglineContainer}>
           <Text style={styles.taglineText}>
             Study smarter, earn XP, and keep your streak alive!
           </Text>
         </View>
 
-        {/* Get Started Button */}
         <PrimaryButton onPress={handleGetStarted} label="Get Started" />
 
-        {/* Footer */}
         <View style={styles.footer}>
           <Text style={styles.footerText}>© {new Date().getFullYear()} HackoPomo</Text>
         </View>
@@ -42,11 +39,6 @@ export default function WelcomeScreen({ navigation }) {
   );
 }
 
-/**
- * PrimaryButton
- * ---------------------------------------------
- * Small helper component to maintain consistent button styling.
- */
 function PrimaryButton({ onPress, label }) {
   return (
     <TouchableOpacity style={styles.primaryButton} onPress={onPress} activeOpacity={0.8}>
@@ -55,7 +47,6 @@ function PrimaryButton({ onPress, label }) {
   );
 }
 
-// --------------------------- STYLES --------------------------- //
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,

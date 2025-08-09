@@ -48,7 +48,6 @@ export default function StatsScreen({ navigation }) {
   };
 
   const handleEditProfile = () => {
-    // Navigate to Setup screen for editing, then pop back
     navigation.navigate('Setup');
   };
 
@@ -58,7 +57,7 @@ export default function StatsScreen({ navigation }) {
       contentContainerStyle={{ paddingVertical: 24 }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
-      {/* Profile Card */}
+      
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <Text style={styles.cardTitle}>Profile</Text>
@@ -71,7 +70,6 @@ export default function StatsScreen({ navigation }) {
         <Text style={styles.itemText}>Institution: {profile.institution || '—'}</Text>
       </View>
 
-      {/* Stats Card */}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Stats</Text>
         <Text style={styles.statText}>Total XP: {xp}</Text>
@@ -81,7 +79,6 @@ export default function StatsScreen({ navigation }) {
   );
 }
 
-// --------------------------- STYLES --------------------------- //
 const styles = StyleSheet.create({
   container: {
     flex: 1,

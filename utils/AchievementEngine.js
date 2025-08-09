@@ -1,21 +1,13 @@
-// AchievementEngine.js
-// -------------------------------------------------------------
-// Central registry & evaluator for HackoPomo achievements.
-// Provides:
-//    getAllAchievements() -> returns metadata including earned flag & progress
-//    evaluateAndSave() -> evaluates current stats, marks new achievements as earned
-//    subscribe(callback) -> listeners for when achievements are updated.
-//
-// Achievements are persisted in AsyncStorage under key hp:achievements
-// so they remain unlocked after app restarts.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getStats } from './XPStore';
 
+
+// Used AI in generating some Dummy Data [Hope This is Acceptable]
+
 const STORAGE_KEY = 'hp:achievements';
 const subscribers = new Set();
 
-// Predefined achievements list. Criteria can be of type 'xp', 'streak', 'pomodoros'
 const ACHIEVEMENTS = [
   {
     id: 'first_pomodoro',
@@ -67,9 +59,6 @@ const ACHIEVEMENTS = [
   },
 ];
 
-// -------------------------------------------------------------
-// Helpers
-// -------------------------------------------------------------
 async function loadEarned() {
   try {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
@@ -160,8 +149,6 @@ export async function evaluateAndSave() {
   return changed;
 }
 
-// Call evaluate automatically after each pomodoro by importing in PomodoroScreen
 export async function initAchievementEngine() {
-  // initial load to create storage if needed
   await loadEarned();
 }
