@@ -1,25 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
 
-/**
- * WelcomeScreen
- * ---------------------------------------------
- * A friendly landing page for HackoPomo. It introduces
- * users to the Pomodoro-inspired study flow, displays the
- * application logo, and offers a single call-to-action that
- * takes the user to the SetupScreen where we will collect
- * their personal details.
- *
- * The component expects a `navigation` prop from React
- * Navigation. If you have not wired up navigation yet, you
- * can still render this component directly for standalone
- * testing.
- *
- * Design goals:
- *   • Clean, distraction-free UI with a vibrant accent colour
- *   • Large hero section explaining the purpose
- *   • Reusable `PrimaryButton` sub-component for consistency
- */
+
 
 const APP_PRIMARY = '#3D5AFE';
 const APP_BACKGROUND = '#FFFFFF';
@@ -37,11 +19,7 @@ export default function WelcomeScreen({ navigation }) {
       <View style={styles.container}>
         {/* Logo Section */}
         <View style={styles.logoContainer}>
-          <Image
-            source={require('../assets/icon.png')}
-            style={styles.logo}
-            resizeMode="contain"
-          />
+         
           <Text style={styles.appTitle}>HackoPomo</Text>
         </View>
 
